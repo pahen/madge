@@ -1,6 +1,9 @@
 /* eslint-env mocha */
 'use strict';
 
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const madge = require('../lib/api');
 const ts = require('typescript');
 require('should');
@@ -67,5 +70,37 @@ describe('TypeScript', () => {
 			});
 			done();
 		}).catch(done);
+	});
+
+	it('resolves relative baseUrl "." when tsConfig is a relative path', async () => {
+		const tmpDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'madge-baseurl-'));
+		try {
+			const utilsDir = path.join(tmpDir, 'utils');
+			await fs.promises.mkdir(utilsDir);
+			await fs.promises.writeFile(path.join(tmpDir, 'tsconfig.json'), JSON.stringify({
+				compilerOptions: {
+					target: 'es2016',
+					module: 'commonjs',
+					baseUrl: '.'
+				}
+			}));
+			await fs.promises.writeFile(path.join(utilsDir, 'toUpper.ts'), 'export const toUpper = (s: string) => s.toUpperCase();\n');
+			await fs.promises.writeFile(path.join(utilsDir, 'index.ts'), 'export * from "./toUpper";\n');
+			await fs.promises.writeFile(path.join(tmpDir, 'main.ts'), 'import { toUpper } from "utils";\nconsole.log(toUpper("madge"));\n');
+
+			const relTsConfig = path.relative(process.cwd(), path.join(tmpDir, 'tsconfig.json'));
+			const res = await madge(tmpDir, {
+				tsConfig: relTsConfig,
+				fileExtensions: ['ts']
+			});
+			res.warnings().skipped.should.eql([]);
+			res.obj().should.eql({
+				'main.ts': ['utils/index.ts'],
+				'utils/index.ts': ['utils/toUpper.ts'],
+				'utils/toUpper.ts': []
+			});
+		} finally {
+			await fs.promises.rm(tmpDir, {recursive: true, force: true});
+		}
 	});
 });
