@@ -43,6 +43,18 @@ describe('TypeScript', () => {
 		}).catch(done);
 	});
 
+	it('resolves mapped imports from a tsConfig file without baseUrl', async () => {
+		const src = dir + '/custom-paths';
+		const res = await madge(src + '/import.ts', {tsConfig: src + '/tsconfig.json'});
+		res.obj().should.eql({
+			'import.ts': ['subfolder/index.ts', 'subfolder/require.tsx'],
+			'subfolder/index.ts': [],
+			'subfolder/require.tsx': ['subfolder2/export.ts'],
+			'subfolder2/export.ts': []
+		});
+		res.warnings().skipped.should.eql([]);
+	});
+
 	it('got tsConfig as a string, "extends" field is interpreted', (done) => {
 		madge(dir + '/custom-paths/import.ts', {tsConfig: dir + '/with-config/tsconfig.json'}).then((res) => {
 			res.config.tsConfig.should.eql({
