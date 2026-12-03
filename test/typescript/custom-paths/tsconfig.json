@@ -1,0 +1,10 @@
+{
+	"compilerOptions": {
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"paths": {
+			"@shortcut/*": ["./subfolder/*"],
+			"@shortcut2/*": ["./subfolder2/*"]
+		}
+	}
+}
