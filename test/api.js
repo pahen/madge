@@ -100,6 +100,19 @@ describe('API', () => {
 		}).catch(done);
 	});
 
+	it('does not treat a path containing "node_modules" as an NPM module', async () => {
+		const expected = {
+			'a.js': ['b.js'],
+			'b.js': []
+		};
+
+		const fromDirectory = await madge(__dirname + '/cjs/node_modules-utils');
+		fromDirectory.obj().should.eql(expected);
+
+		const fromFile = await madge(__dirname + '/cjs/node_modules-utils/a.js');
+		fromFile.obj().should.eql(expected);
+	});
+
 	it('extracts dependencies but excludes .git', (done) => {
 		// eslint-disable-next-line no-sync
 		fs.renameSync(`${__dirname}/git/.git_tmp`, `${__dirname}/git/.git`);
