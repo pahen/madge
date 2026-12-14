@@ -1,15 +1,32 @@
 <p align="center">
-  <img alt="madge" src="http://pahen.github.io/madge/logo.svg" width="320">
+  <a href="https://github.com/PaulBudanov/madge-ts6"><img alt="madge-ts6" src="https://pahen.github.io/madge/logo.svg" width="320"></a>
 </p>
 
 <p align="center">
-  <img alt="Last version" src="https://img.shields.io/github/tag/pahen/madge.svg?style=flat-square" />
-  <a href="https://www.npmjs.org/package/madge">
-    <img alg="NPM Status" src="http://img.shields.io/npm/dm/madge.svg?style=flat-square" />
-  </a>
+  <a href="https://www.npmjs.com/package/madge-ts6"><img alt="npm version" src="https://img.shields.io/npm/v/madge-ts6"></a>
+  <a href="https://www.npmjs.com/package/madge-ts6"><img alt="Monthly npm downloads" src="https://img.shields.io/npm/dm/madge-ts6"></a>
+  <a href="#api"><img alt="TypeScript declarations included" src="https://img.shields.io/npm/types/madge-ts6"></a>
+  <a href="#installation"><img alt="Supported Node.js versions" src="https://img.shields.io/node/v/madge-ts6"></a>
+  <a href="https://github.com/PaulBudanov/madge-ts6/blob/master/LICENSE"><img alt="License" src="https://img.shields.io/npm/l/madge-ts6"></a>
+  <a href="https://github.com/PaulBudanov/madge-ts6/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/PaulBudanov/madge-ts6/actions/workflows/ci.yml/badge.svg?branch=master"></a>
+  <a href="https://github.com/PaulBudanov/madge-ts6/actions/workflows/security.yml"><img alt="Security checks with CodeQL and npm audit" src="https://github.com/PaulBudanov/madge-ts6/actions/workflows/security.yml/badge.svg?branch=master"></a>
+  <a href="https://socket.dev/npm/package/madge-ts6"><img alt="Socket package score" src="https://socket.dev/api/badge/npm/package/madge-ts6"></a>
 </p>
 
-**Madge** is a developer tool for generating a visual graph of your module dependencies, finding circular dependencies, and giving you other useful info. Joel Kemp's awesome [dependency-tree](https://github.com/mrjoelkemp/node-dependency-tree) is used for extracting the dependency tree.
+# madge-ts6
+
+[**madge-ts6**](https://github.com/PaulBudanov/madge-ts6) is a fork of
+[Madge](https://github.com/pahen/madge) for visualizing module dependencies
+and finding circular imports. Install `madge-ts6` from npm and use the `madge` CLI
+or the JavaScript API with TypeScript declarations.
+
+**Documentation** · [Installation](#installation) · [TypeScript 7](#local-installation-with-typescript-7) · [CLI](#cli) · [API](#api) · [Configuration](#configuration) · [Debugging](#debugging) · [FAQ](#faq)
+
+**Project** · [Repository](https://github.com/PaulBudanov/madge-ts6) · [npm](https://www.npmjs.com/package/madge-ts6) · [Changelog](https://github.com/PaulBudanov/madge-ts6/blob/master/CHANGELOG.md) · [Issues](https://github.com/PaulBudanov/madge-ts6/issues)
+
+## Features
+
+The fork uses [dependency-tree](https://github.com/dependents/node-dependency-tree) by Joel Kemp to build the module graph.
 
 - Works for JavaScript (AMD, CommonJS, and ES6 modules)
 - Also works for CSS preprocessors (Sass, Stylus, and Less)
@@ -17,24 +34,18 @@
 - All core Node.js modules (assert, path, fs, etc) are excluded
 - Will traverse child dependencies automatically
 
-Read the [changelog](CHANGELOG.md) for latest changes.
-
-> I've worked with Madge on my free time for the last couple of years and it's been a great experience. It started as an experiment but turned out to be a very useful tool for many developers. I have many ideas for the project and it would definitely be easier to dedicate more time to it with some [financial support](#donations-%EF%B8%8F) 🙏
->
-> Regardless of your contribution, thanks for your support!
-
 ## Examples
 
-> Graph generated from madge's own code and dependencies.
+> Dependency graph of the original [Madge project](https://github.com/pahen/madge).
 
-<a href="http://pahen.github.io/madge/madge.svg">
-  <img alt="graph" src="http://pahen.github.io/madge/madge.svg" width="888"/>
+<a href="https://pahen.github.io/madge/madge.svg">
+  <img alt="graph" src="https://pahen.github.io/madge/madge.svg" width="888"/>
 </a>
 
 > A graph with circular dependencies. Blue has dependencies, green has no dependencies, and red has circular dependencies.
 
-<a href="http://pahen.github.io/madge/simple.svg">
-  <img alt="graph-circular" src="http://pahen.github.io/madge/simple.svg" width="300"/>
+<a href="https://pahen.github.io/madge/simple.svg">
+  <img alt="graph-circular" src="https://pahen.github.io/madge/simple.svg" width="300"/>
 </a>
 
 ## See it in action
@@ -533,7 +544,7 @@ This project exists thanks to all the people who contribute.
 <img src="https://opencollective.com/madge/contributors.svg?width=890&button=false" alt="Contributors"/>
 </a>
 
-## Donations ❤️
+## Donations to the original Madge project ❤️
 
 Thanks to the awesome people below for making donations! 🙏[Donate](https://paypal.me/pahen)
 
