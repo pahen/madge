@@ -46,7 +46,30 @@ Read the [changelog](CHANGELOG.md) for latest changes.
 # Installation
 
 ```sh
-npm -g install madge
+npm install --global madge-ts6
+```
+
+This fork keeps the `madge` command. It uses its own TypeScript 6 API to
+read `tsconfig.json` and inherited settings. We test projects with TypeScript
+5.4.4, 6.0.3 and 7.0.2. Analysis of TypeScript 7-only syntax or options is
+not guaranteed.
+
+### Local installation with TypeScript 7
+
+If your project installs `typescript@7` directly, use a nested installation.
+With npm's default layout, `ts-api-utils` can load the project's TypeScript 7
+package, which lacks the compiler API needed by the dependency analyzer.
+
+```sh
+npm install --save-dev --install-strategy=nested madge-ts6
+```
+
+If other tools also need the TypeScript 6 API, use
+[Microsoft's side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/).
+This works with npm's default layout and keeps `tsc` on TypeScript 7.
+
+```sh
+npm install --save-dev madge-ts6 @typescript/native-7@npm:typescript@7.0.2 typescript@npm:@typescript/typescript6@6.0.2
 ```
 
 ## Graphviz (optional)
@@ -82,7 +105,7 @@ apt-get install graphviz
 > Returns an `Object` with all dependencies.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.obj());
@@ -94,7 +117,7 @@ madge("path/to/app.js").then((res) => {
 > Returns an `Object` of warnings.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.warnings());
@@ -106,7 +129,7 @@ madge("path/to/app.js").then((res) => {
 > Returns an `Array` of all modules that have circular dependencies.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.circular());
@@ -118,7 +141,7 @@ madge("path/to/app.js").then((res) => {
 > Returns an `Object` with only circular dependencies.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.circularGraph());
@@ -130,7 +153,7 @@ madge("path/to/app.js").then((res) => {
 > Returns an `Array` of all modules that depend on a given module.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.depends("lib/log.js"));
@@ -142,7 +165,7 @@ madge("path/to/app.js").then((res) => {
 > Return an `Array` of all modules that no one is depending on.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.orphans());
@@ -154,7 +177,7 @@ madge("path/to/app.js").then((res) => {
 > Return an `Array` of all modules that have no dependencies.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.leaves());
@@ -166,7 +189,7 @@ madge("path/to/app.js").then((res) => {
 > Returns a `Promise` resolved with a DOT representation of the module dependency graph. Set `circularOnly` to only include circular dependencies.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js")
 	.then((res) => res.dot())
@@ -180,7 +203,7 @@ madge("path/to/app.js")
 > Write the graph as an image to the given image path. Set `circularOnly` to only include circular dependencies. The [image format](http://www.graphviz.org/content/output-formats) to use is determined from the file extension. Returns a `Promise` resolved with a full path to the written image.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js")
 	.then((res) => res.image("path/to/image.svg"))
@@ -194,7 +217,7 @@ madge("path/to/app.js")
 > Return a `Promise` resolved with the XML SVG representation of the dependency graph as a `Buffer`.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js")
 	.then((res) => res.svg())

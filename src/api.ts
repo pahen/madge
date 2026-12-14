@@ -100,11 +100,17 @@ const defaultConfig: ResolvedMadgeConfig = {
 	dependencyFilter: false,
 };
 
-function resolveConfig(config?: MadgeConfig): ResolvedMadgeConfig {
+/**
+ * Resolve madge defaults and prepare compiler options for dependency resolution.
+ * @param config Optional settings including a tsconfig file or raw JSON.
+ * @returns The original madge config shape and the resolver's TypeScript input.
+ */
+function resolveConfig(config?: MadgeConfig) {
 	const resolved = Object.assign({}, defaultConfig, config);
+	let treeTsConfig = resolved.tsConfig;
 
 	if (typeof resolved.tsConfig === "string") {
-		const tsConfigPath = resolved.tsConfig;
+		const tsConfigPath = path_.resolve(resolved.tsConfig);
 		const ts = require("typescript") as typeof import("typescript");
 		const tsParsedConfig = ts.readJsonConfigFile(tsConfigPath, ts.sys.readFile);
 		const obj = ts.parseJsonSourceFileConfigFileContent(
@@ -113,6 +119,9 @@ function resolveConfig(config?: MadgeConfig): ResolvedMadgeConfig {
 			path_.dirname(tsConfigPath),
 		);
 
+		// Pass parsed options to filing-cabinet. Re-parsing them as JSON loses
+		// the directory that anchors inherited paths when baseUrl is absent.
+		treeTsConfig = { options: obj.options };
 		resolved.tsConfig = {
 			...obj.raw,
 			compilerOptions: obj.options,
@@ -120,7 +129,7 @@ function resolveConfig(config?: MadgeConfig): ResolvedMadgeConfig {
 		log("using tsconfig %o", resolved.tsConfig);
 	}
 
-	return resolved;
+	return { resolved, treeTsConfig };
 }
 
 function isDependencyTree(input: MadgeInput): input is ModuleDependencyTree {
@@ -142,6 +151,13 @@ class Madge {
 		this.skipped = skipped;
 	}
 
+	/**
+	 * Build a graph from files or use a supplied dependency tree.
+	 * @param input Entry paths or a precomputed graph.
+	 * @param config Optional analysis settings.
+	 * @returns A graph with its resolved settings and skipped modules.
+	 * @throws If input is missing or file analysis fails.
+	 */
 	static async create(
 		input?: MadgeInput | null,
 		config?: MadgeConfig,
@@ -150,17 +166,20 @@ class Madge {
 			throw new Error("path argument not provided");
 		}
 
-		const resolvedConfig = resolveConfig(config);
+		const { resolved, treeTsConfig } = resolveConfig(config);
 
 		if (isDependencyTree(input)) {
 			log("using predefined tree %o", input);
-			return new Madge(resolvedConfig, input);
+			return new Madge(resolved, input);
 		}
 
 		const srcPaths = typeof input === "string" ? [input] : input;
-		const res = await createTree(srcPaths, resolvedConfig);
+		const res = await createTree(srcPaths, {
+			...resolved,
+			tsConfig: treeTsConfig,
+		});
 
-		return new Madge(resolvedConfig, res.tree, res.skipped);
+		return new Madge(resolved, res.tree, res.skipped);
 	}
 
 	/**

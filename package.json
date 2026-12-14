@@ -19,7 +19,7 @@
   },
   "homepage": "https://github.com/PaulBudanov/madge-ts6#readme",
   "license": "MIT",
-  "description": "Fork of madge with TypeScript 6 peer dependency support.",
+  "description": "Madge fork for projects using TypeScript 5, 6 or 7.",
   "keywords": [
     "ES6",
     "ES7",
@@ -147,15 +147,8 @@
     "rc": "^1.2.8",
     "stream-to-array": "^2.3.0",
     "ts-graphviz": "^2.1.2",
+    "typescript": "^6.0.3",
     "walkdir": "^0.4.1"
-  },
-  "peerDependencies": {
-    "typescript": "^5.4.4 || ^6.0.0"
-  },
-  "peerDependenciesMeta": {
-    "typescript": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@aptoma/eslint-config": "^7.0.1",
@@ -164,7 +157,6 @@
     "mocha": "^9.0.1",
     "mz": "^2.7.0",
     "should": "^13.2.3",
-    "typescript": "^6.0.3",
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/git": "^10.0.1",

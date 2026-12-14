@@ -41,6 +41,13 @@ declare class Madge {
     private readonly tree;
     private readonly skipped;
     private constructor();
+    /**
+     * Build a graph from files or use a supplied dependency tree.
+     * @param input Entry paths or a precomputed graph.
+     * @param config Optional analysis settings.
+     * @returns A graph with its resolved settings and skipped modules.
+     * @throws If input is missing or file analysis fails.
+     */
     static create(input?: MadgeInput | null, config?: MadgeConfig): Promise<Madge>;
     /**
      * Return the module dependency graph as an object.

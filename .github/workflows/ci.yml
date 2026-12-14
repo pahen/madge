@@ -43,3 +43,22 @@ jobs:
 
       - name: Generate sample graphs
         run: npm run generate
+
+      - name: Check packaged CLI and API with TypeScript 5, 6 and 7
+        run: |
+          archive="$RUNNER_TEMP/$(npm pack --silent --ignore-scripts --pack-destination "$RUNNER_TEMP")"
+          for version in 5.4.4 6.0.3 7.0.2 7.0.2-alias; do
+            consumer=$(mktemp -d "$RUNNER_TEMP/madge-consumer.XXXXXXXX")
+            cp test/consumer/* "$consumer/"
+            (
+              cd "$consumer"
+              echo '{"private":true}' > package.json
+              case "$version" in
+                7.0.2) args=(--install-strategy=nested "typescript@$version") ;;
+                7.0.2-alias) args=('@typescript/native-7@npm:typescript@7.0.2' 'typescript@npm:@typescript/typescript6@6.0.2') ;;
+                *) args=("typescript@$version") ;;
+              esac
+              npm install --ignore-scripts --no-audit --no-fund "$archive" "${args[@]}"
+              node check.mjs "${version%-alias}"
+            )
+          done
