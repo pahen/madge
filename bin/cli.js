@@ -32,6 +32,7 @@ program
 	.option('--require-config <file>', 'path to RequireJS config')
 	.option('--webpack-config <file>', 'path to webpack config')
 	.option('--ts-config <file>', 'path to typescript config')
+	.option('--config <file>', 'path to config file')
 	.option('--include-npm', 'include shallow NPM modules', false)
 	.option('--no-color', 'disable color in output and image', false)
 	.option('--no-spinner', 'disable progress spinner', false)
@@ -62,7 +63,7 @@ let packageConfig = {};
 try {
 	packageConfig = require(path.join(process.cwd(), 'package.json')).madge;
 } catch (e) { }
-const config = Object.assign(rc, packageConfig);
+const config = Object.assign({}, rc, packageConfig);
 
 program.options.forEach((opt) => {
 	const name = opt.name();
